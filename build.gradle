@@ -1,0 +1,61 @@
+plugins {
+    id 'org.springframework.boot' version '3.2.0'
+    id 'io.spring.dependency-management' version '1.1.3'
+    id 'java'
+}
+repositories {
+    // Use Maven Central for resolving dependencies.
+    mavenCentral()
+}
+
+dependencies {
+		// incluye Spring MVC, Jackson, Tomcat embebido
+	implementation 'org.springframework.boot:spring-boot-starter-web' 
+	  // Bean Validation (JSR-380) 
+    implementation 'org.springframework.boot:spring-boot-starter-validation' 
+    // Spring Boot Starter para JPA (Hibernate + Spring Data)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+		// Spring Boot Starter para Seguridad (Spring Security)
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+    implementation 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    implementation 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+    // Add OAuth 2.0 client dependency
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
+    
+    // Driver de base de datos, por ejemplo para PostgreSQL
+    //runtimeOnly 'org.postgresql:postgresql'
+    runtimeOnly 'com.h2database:h2'
+    
+    // Lombok (opcional pero recomendado para DTOs y entidades)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Spring Boot Actuator
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    
+    // Bucket4j (Rate limiting)
+    implementation 'com.github.vladimir-bukhtoyarov:bucket4j-core:8.0.1'
+
+    //Swagger (Documentacion del API)
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0'
+    
+    //Test E2E
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'io.rest-assured:rest-assured:5.5.0'
+    testImplementation 'com.h2database:h2:2.2.224'
+}
+
+// Apply a specific Java toolchain to ease working on different environments.
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+
+tasks.named('test') {
+    // Use JUnit Platform for unit tests.
+    useJUnitPlatform()
+}
